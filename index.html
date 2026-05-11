@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GET vs POST Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #eef2f7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #1a237e;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    p.subtitle {
+      color: #777;
+      font-size: 0.92rem;
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .forms-wrapper {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      max-width: 860px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.10);
+      padding: 32px 28px;
+      width: 100%;
+      max-width: 380px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card.get .card-title  { color: #1565c0; }
+    .card.post .card-title { color: #6a1b9a; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .card.get  .badge { background: #e3f2fd; color: #1565c0; }
+    .card.post .badge { background: #f3e5f5; color: #6a1b9a; }
+
+    .note {
+      font-size: 0.8rem;
+      color: #999;
+      margin-bottom: 20px;
+      line-height: 1.5;
+      border-left: 3px solid #ddd;
+      padding-left: 10px;
+    }
+
+    .card.get  .note { border-color: #90caf9; }
+    .card.post .note { border-color: #ce93d8; }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #333;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus { border-color: #3f51b5; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.97rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .submit-btn:hover  { opacity: 0.88; }
+    .submit-btn:active { transform: scale(0.98); }
+
+    .card.get  .submit-btn { background: #1565c0; color: #fff; }
+    .card.post .submit-btn { background: #6a1b9a; color: #fff; }
+
+    .compare-table {
+      width: 100%;
+      max-width: 860px;
+      margin-top: 36px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    .compare-table table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .compare-table th {
+      padding: 13px 16px;
+      text-align: left;
+      background: #1a237e;
+      color: #fff;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    .compare-table td {
+      padding: 11px 16px;
+      border-bottom: 1px solid #f0f0f0;
+      color: #444;
+    }
+
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table tr:nth-child(even) td { background: #f8f9ff; }
+
+    .get-val  { color: #1565c0; font-weight: 600; }
+    .post-val { color: #6a1b9a; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <h1>HTTP GET vs POST</h1>
+  <p class="subtitle">Two forms &mdash; same servlet, different methods</p>
+
+  <div class="forms-wrapper">
+
+    <!-- FORM 1: GET -->
+    <div class="card get">
+      <div class="card-title">GET Method Form</div>
+      <span class="badge">METHOD = GET</span>
+      <p class="note">
+        Data is appended to the URL as query string.<br/>
+        e.g. /demo?username=John&amp;city=Delhi<br/>
+        Visible in browser address bar. Not for passwords.
+      </p>
+      <form action="demo" method="get">
+        <div class="form-group">
+          <label for="get_name">Username</label>
+          <input type="text" id="get_name" name="username"
+                 placeholder="Enter username" required/>
+        </div>
+        <div class="form-group">
+          <label for="get_city">City</label>
+          <input type="text" id="get_city" name="city"
+                 placeholder="Enter city" required/>
+        </div>
+        <button type="submit" class="submit-btn">Send via GET</button>
+      </form>
+    </div>
+
+    <!-- FORM 2: POST -->
+    <div class="card post">
+      <div class="card-title">POST Method Form</div>
+      <span class="badge">METHOD = POST</span>
+      <p class="note">
+        Data is sent inside the HTTP request body.<br/>
+        NOT visible in the URL &mdash; safe for passwords.<br/>
+        Used for login, registration, sensitive data.
+      </p>
+      <form action="demo" method="post">
+        <div class="form-group">
+          <label for="post_user">Username</label>
+          <input type="text" id="post_user" name="username"
+                 placeholder="Enter username" required/>
+        </div>
+        <div class="form-group">
+          <label for="post_pass">Password</label>
+          <input type="password" id="post_pass" name="password"
+                 placeholder="Enter password" required/>
+        </div>
+        <button type="submit" class="submit-btn">Send via POST</button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Comparison Table -->
+  <div class="compare-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>GET</th>
+          <th>POST</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Data Location</td>
+          <td class="get-val">URL / Query String</td>
+          <td class="post-val">Request Body</td>
+        </tr>
+        <tr>
+          <td>Visibility</td>
+          <td class="get-val">Visible in address bar</td>
+          <td class="post-val">Hidden from address bar</td>
+        </tr>
+        <tr>
+          <td>Security</td>
+          <td class="get-val">Less secure</td>
+          <td class="post-val">More secure</td>
+        </tr>
+        <tr>
+          <td>Servlet Method Called</td>
+          <td class="get-val">doGet()</td>
+          <td class="post-val">doPost()</td>
+        </tr>
+        <tr>
+          <td>Use Case</td>
+          <td class="get-val">Search, read data</td>
+          <td class="post-val">Login, registration</td>
+        </tr>
+        <tr>
+          <td>Bookmarkable URL</td>
+          <td class="get-val">Yes</td>
+          <td class="post-val">No</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>
